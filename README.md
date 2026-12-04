@@ -34,6 +34,15 @@ This project was initially inspired by [zer0b.in](https://github.com/zer0bin-dev
 
 You can find prebuilt binaries for the most common operating systems [here](https://github.com/merlinfuchs/vaultbin/releases).
 
+### Docker
+
+```shell
+docker build -t vaultbin .
+docker run -p 8080:8080 -v vaultbin-data:/data vaultbin
+```
+
+Pastes are stored in `/data`, so keep that on a volume.
+
 ### Build from source
 
 To build this project from source you need [Go](https://go.dev/dl/) installed.
@@ -68,3 +77,5 @@ burst_size = 5 # number of request before subsequent request are block
 per_second = 5 # seconds it takes to refill one request
 reverse_proxy = false # if the backend is deployed behind a revers proxy -> this changes the way the peers IP is retrieved
 ```
+
+Every option can also be set as an environment variable with the `VAULTBIN__` prefix. A double underscore separates nesting levels, so `VAULTBIN__PASTE_MAX_SIZE=1000` sets `paste_max_size` and `VAULTBIN__RATELIMIT__REVERSE_PROXY=true` sets `reverse_proxy` under `[ratelimit]`.

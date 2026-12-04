@@ -39,9 +39,12 @@ func InitConfig() {
 		}
 	}
 
+	// A double underscore separates nesting levels, so keys that contain an
+	// underscore can be set too: VAULTBIN__RATELIMIT__REVERSE_PROXY sets
+	// ratelimit.reverse_proxy.
 	if err := K.Load(env.Provider(envVarPrefix, ".", func(s string) string {
-		return strings.Replace(strings.ToLower(
-			strings.TrimPrefix(s, envVarPrefix)), "_", ".", -1)
+		return strings.ReplaceAll(strings.ToLower(
+			strings.TrimPrefix(s, envVarPrefix)), "__", ".")
 	}), nil); err != nil {
 		slog.Error("Failed to load env vars")
 		panic(nil)
